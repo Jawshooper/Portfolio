@@ -110,11 +110,11 @@ const projects: ProjectMeta[] = [
 ];
 
 export function getAllProjects(): ProjectMeta[] {
-  return [...projects].sort((a, b) => a.order - b.order);
+  return projects;
 }
 
 export function getFeaturedProjects(): ProjectMeta[] {
-  return projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
+  return projects.filter((p) => p.featured);
 }
 
 export function getProjectBySlug(slug: string): ProjectMeta | undefined {

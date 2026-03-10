@@ -1,7 +1,5 @@
 import { Metadata } from "next";
-import { getAllProjects } from "@/lib/content/projects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
-import { ProjectFilters } from "@/components/projects/ProjectFilters";
+import { FilterableProjectGrid } from "@/components/projects/ProjectFilters";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -9,8 +7,6 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const projects = getAllProjects();
-
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
       <div className="mb-10">
@@ -24,13 +20,7 @@ export default function ProjectsPage() {
         </p>
       </div>
 
-      <ProjectFilters />
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 mt-8">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
+      <FilterableProjectGrid />
     </div>
   );
 }

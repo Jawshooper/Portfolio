@@ -2,18 +2,14 @@
 
 import { useState } from "react";
 import { getAllProjects } from "@/lib/content/projects";
+import { costSavings } from "@/lib/utils";
 import { ProjectMeta } from "@/types";
 
 export function ProjectExplorer() {
   const projects = getAllProjects();
   const [selected, setSelected] = useState<ProjectMeta>(projects[0]);
 
-  const savings = Math.round(
-    ((selected.estimate.traditional - selected.estimate.aiAssisted) /
-      selected.estimate.traditional) *
-      100
-  );
-  const ratio = (selected.estimate.traditional / selected.estimate.aiAssisted).toFixed(1);
+  const { percent: savings, ratio } = costSavings(selected.estimate.traditional, selected.estimate.aiAssisted);
 
   return (
     <div className="space-y-8">

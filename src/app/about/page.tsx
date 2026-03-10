@@ -5,6 +5,35 @@ export const metadata: Metadata = {
   description: "Josh's story — entrepreneur, AI-augmented developer, and founder of TorchLight AE.",
 };
 
+const approaches = [
+  {
+    title: "AI-Augmented Development",
+    description:
+      "Claude Code, GitHub Copilot, and custom MCP servers aren\u2019t just productivity tools \u2014 they\u2019re force multipliers that let one person do the work of three.",
+  },
+  {
+    title: "Product Thinking",
+    description:
+      "Every project starts with a problem, not a tech stack. I scope MVPs tight, validate fast, and iterate based on real usage.",
+  },
+  {
+    title: "Full-Stack Ownership",
+    description:
+      "From database schema to deployment pipeline, from UX to monitoring. No handoffs, no communication overhead, no dropped context.",
+  },
+  {
+    title: "Transparent Costs",
+    description:
+      "Every project in my portfolio includes a cost comparison. Traditional team vs AI-assisted. The numbers speak for themselves.",
+  },
+];
+
+const techStack = [
+  "TypeScript", "Next.js", "React", "Tailwind CSS", "Prisma",
+  "PostgreSQL", "Supabase", "Power BI", "DAX", "Python",
+  "Node.js", "MCP SDK", "Claude Code", "Vercel", "GitHub Actions",
+];
+
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
@@ -30,34 +59,12 @@ export default function AboutPage() {
         <section>
           <h2 className="text-xl font-semibold mb-4">My Approach</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-border p-5">
-              <h3 className="font-semibold text-accent mb-2">AI-Augmented Development</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Claude Code, GitHub Copilot, and custom MCP servers aren&apos;t just productivity
-                tools — they&apos;re force multipliers that let one person do the work of three.
-              </p>
-            </div>
-            <div className="rounded-xl border border-border p-5">
-              <h3 className="font-semibold text-accent mb-2">Product Thinking</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Every project starts with a problem, not a tech stack. I scope MVPs tight,
-                validate fast, and iterate based on real usage.
-              </p>
-            </div>
-            <div className="rounded-xl border border-border p-5">
-              <h3 className="font-semibold text-accent mb-2">Full-Stack Ownership</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                From database schema to deployment pipeline, from UX to monitoring. No handoffs,
-                no communication overhead, no dropped context.
-              </p>
-            </div>
-            <div className="rounded-xl border border-border p-5">
-              <h3 className="font-semibold text-accent mb-2">Transparent Costs</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Every project in my portfolio includes a cost comparison. Traditional team vs
-                AI-assisted. The numbers speak for themselves.
-              </p>
-            </div>
+            {approaches.map((a) => (
+              <div key={a.title} className="rounded-xl border border-border p-5">
+                <h3 className="font-semibold text-accent mb-2">{a.title}</h3>
+                <p className="text-sm text-muted leading-relaxed">{a.description}</p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -79,11 +86,7 @@ export default function AboutPage() {
         <section>
           <h2 className="text-xl font-semibold mb-4">Tech Stack</h2>
           <div className="flex flex-wrap gap-2">
-            {[
-              "TypeScript", "Next.js", "React", "Tailwind CSS", "Prisma",
-              "PostgreSQL", "Supabase", "Power BI", "DAX", "Python",
-              "Node.js", "MCP SDK", "Claude Code", "Vercel", "GitHub Actions",
-            ].map((tech) => (
+            {techStack.map((tech) => (
               <span
                 key={tech}
                 className="rounded-md bg-surface-elevated px-3 py-1.5 text-sm font-mono text-muted"

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, getProjectSlugs } from "@/lib/content/projects";
+import { formatCategory } from "@/lib/utils";
 import { TechStackPills } from "@/components/projects/TechStackPills";
 import { StatusBadge } from "@/components/projects/StatusBadge";
 import { CostComparisonCard } from "@/components/projects/CostComparisonCard";
@@ -91,8 +92,8 @@ export default async function ProjectPage({
           </div>
           <div>
             <p className="text-xs text-muted mb-1">Category</p>
-            <p className="text-lg font-semibold capitalize">
-              {project.category.replace("-", " & ").replace("bi", "BI")}
+            <p className="text-lg font-semibold">
+              {formatCategory(project.category)}
             </p>
           </div>
         </div>

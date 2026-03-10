@@ -1,11 +1,9 @@
 import { ProjectMeta } from "@/types";
+import { costSavings } from "@/lib/utils";
 
 export function CostComparisonCard({ project }: { project: ProjectMeta }) {
   const { estimate } = project;
-  const savings = Math.round(
-    ((estimate.traditional - estimate.aiAssisted) / estimate.traditional) * 100
-  );
-  const costRatio = (estimate.traditional / estimate.aiAssisted).toFixed(1);
+  const { percent: savings, ratio: costRatio } = costSavings(estimate.traditional, estimate.aiAssisted);
 
   return (
     <section className="rounded-xl border border-border overflow-hidden">

@@ -1,14 +1,11 @@
 import Link from "next/link";
 import { ProjectMeta } from "@/types";
+import { costSavings } from "@/lib/utils";
 import { TechStackPills } from "./TechStackPills";
 import { StatusBadge } from "./StatusBadge";
 
 export function ProjectCard({ project }: { project: ProjectMeta }) {
-  const savings = Math.round(
-    ((project.estimate.traditional - project.estimate.aiAssisted) /
-      project.estimate.traditional) *
-      100
-  );
+  const { percent: savings } = costSavings(project.estimate.traditional, project.estimate.aiAssisted);
 
   return (
     <Link
